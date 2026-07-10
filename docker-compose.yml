@@ -1,0 +1,10 @@
+services:
+  web:
+    build: .
+    # Host port 8002 -> container port 8000 (keeps localhost:8000 free
+    # for the Coolify dashboard).
+    ports:
+      - "8002:8000"
+    volumes:
+      - ./notes.db:/app/notes.db
+    restart: unless-stopped

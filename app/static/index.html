@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Truva Notes App</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Truva Notes App</h1>
+    <p class="subtitle">A simple AI-assisted notes demo (Bootcamp Step 5)</p>
+
+    <section class="card">
+      <h2>Add a note</h2>
+      <input id="title" type="text" placeholder="Title" />
+      <textarea id="content" placeholder="Content..."></textarea>
+      <button id="addBtn">Add Note</button>
+    </section>
+
+    <section class="card">
+      <div class="row">
+        <h2>Notes</h2>
+        <button id="summarizeBtn" class="secondary">Summarize Notes</button>
+      </div>
+      <ul id="notesList"></ul>
+      <pre id="summary" class="summary" hidden></pre>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
