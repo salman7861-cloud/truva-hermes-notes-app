@@ -6,7 +6,7 @@ Great for explaining the concept in a demo before wiring in a real model.
 """
 
 
-def _first_sentence(text: str, max_chars: int = 120) -> str:
+def _first_sentence(text: str, max_chars: int = 140) -> str:
     text = (text or "").strip()
     if not text:
         return "(empty note)"
@@ -20,6 +20,11 @@ def _first_sentence(text: str, max_chars: int = 120) -> str:
     if len(text) > max_chars:
         return text[:max_chars].strip() + "..."
     return text
+
+
+def summarize_one(text: str) -> str:
+    """Short, AI-style one-line summary of a single note."""
+    return _first_sentence(text)
 
 
 def summarize_notes(notes: list[dict]) -> str:

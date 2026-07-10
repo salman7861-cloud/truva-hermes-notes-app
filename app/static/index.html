@@ -7,26 +7,65 @@
   <link rel="stylesheet" href="/static/style.css" />
 </head>
 <body>
-  <main class="container">
-    <h1>Truva Notes App</h1>
-    <p class="subtitle">A simple AI-assisted notes demo (Bootcamp Step 5)</p>
+  <!-- Onboarding modal -->
+  <div id="introModal" class="modal-overlay">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+      <div class="modal-badge">✨</div>
+      <h2 id="introTitle">Welcome to Truva Notes</h2>
+      <p class="modal-sub">Your simple, AI-assisted notes app. Here's how it works:</p>
+      <ol class="steps">
+        <li><span class="step-num">1</span> Type a <b>title</b> and your <b>note</b>, then click <b>Add Note</b>. Your note appears in the list with its own AI summary.</li>
+        <li><span class="step-num">2</span> Add as many notes as you like. Each one gets a short summary automatically.</li>
+        <li><span class="step-num">3</span> Click <b>Summarize My Notes</b> to get one AI-style summary of everything you wrote.</li>
+        <li><span class="step-num">4</span> Remove a note anytime with the <b>Delete</b> button.</li>
+      </ol>
+      <button id="introClose" class="btn btn-primary btn-block">Start using the app</button>
+    </div>
+  </div>
 
-    <section class="card">
-      <h2>Add a note</h2>
-      <input id="title" type="text" placeholder="Title" />
-      <textarea id="content" placeholder="Content..."></textarea>
-      <button id="addBtn">Add Note</button>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">📝</span>
+      <div>
+        <h1>Truva Notes</h1>
+        <p class="tagline">AI-assisted notes · Bootcamp Step 5</p>
+      </div>
+    </div>
+    <button id="helpBtn" class="help-btn" title="How to use" aria-label="How to use">?</button>
+  </header>
+
+  <main class="layout">
+    <!-- Left: composer -->
+    <section class="card composer">
+      <h2>New note</h2>
+      <label for="title">Title</label>
+      <input id="title" type="text" placeholder="e.g. Meeting takeaways" />
+      <label for="content">Note</label>
+      <textarea id="content" placeholder="Write your note here..."></textarea>
+      <button id="addBtn" class="btn btn-primary btn-block">+ Add Note</button>
     </section>
 
-    <section class="card">
-      <div class="row">
-        <h2>Notes</h2>
-        <button id="summarizeBtn" class="secondary">Summarize Notes</button>
+    <!-- Right: notes + summary -->
+    <section class="card feed">
+      <div class="feed-head">
+        <h2>Your notes</h2>
+        <button id="summarizeBtn" class="btn btn-accent">✨ Summarize My Notes</button>
       </div>
-      <ul id="notesList"></ul>
-      <pre id="summary" class="summary" hidden></pre>
+
+      <ul id="notesList" class="notes"></ul>
+
+      <div id="summaryPanel" class="summary-panel" hidden>
+        <div class="summary-head">
+          <span class="spark">✨</span>
+          <h3>AI Summary</h3>
+        </div>
+        <div id="summaryStats" class="stats"></div>
+        <pre id="summaryContent" class="summary-content"></pre>
+      </div>
     </section>
   </main>
+
+  <div id="toastContainer" class="toast-container"></div>
 
   <script src="/static/app.js"></script>
 </body>

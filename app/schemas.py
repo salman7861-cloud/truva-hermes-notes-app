@@ -12,6 +12,7 @@ class NoteOut(BaseModel):
     id: int
     title: str
     content: str
+    summary: str
     created_at: str
 
 
