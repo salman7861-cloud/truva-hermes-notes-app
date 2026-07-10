@@ -13,11 +13,14 @@ explaining the concept before wiring in a real LLM.
 1. Create a note with a title and content.
 2. View all notes.
 3. Delete a note.
-4. "Summarize Notes" — local summary of all notes (note count, word
-   count, and a key-point bullet per note).
-5. FastAPI serves the frontend at `/`.
-6. Auto-generated API docs at `/docs` (Swagger UI).
-7. Docker + docker-compose support.
+4. Each note shows its own AI-style summary automatically.
+5. "Summarize My Notes" — local summary of all your notes (note count,
+   word count, and a key-point bullet per note).
+6. An onboarding modal greets you on open and explains how to use it
+   (reopen it anytime with the ? help button).
+7. FastAPI serves the frontend at `/`.
+8. Auto-generated API docs at `/docs` (Swagger UI).
+9. Docker + docker-compose support.
 
 ## Run locally (port 8002)
 
@@ -62,9 +65,9 @@ pytest
 
 ## Demo script (2 minutes)
 
-1. Open **http://localhost:8002/**.
-2. Add 2-3 notes with titles and content.
-3. Click **"Summarize Notes"** to see the local summary.
+1. Open **http://localhost:8002/** — an onboarding modal explains how it works (close it, reopen with ?).
+2. Add 2-3 notes with titles and content; each appears with its own AI summary.
+3. Click **"Summarize My Notes"** to see the combined AI-style summary.
 4. Click **Delete** on a note and watch the list update.
 5. Open **/docs** to show the auto-generated API documentation.
 
